@@ -3,7 +3,7 @@
 > The definitive OpenAI, Anthropic, Google, MCP, Harness, Evals, and Production Agent Systems learning roadmap.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--11--28-blue.svg)](#)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--06-blue.svg)](#)
 
 If this repository helps you, consider giving it a ⭐
 
@@ -13,7 +13,7 @@ If this repository helps you, consider giving it a ⭐
 
 The AI industry has entered the **Agentic Era**. Building production-grade AI systems now requires mastering agents, tool use, MCP, memory, long-running workflows, coding agents, agent harnesses, evals, and safety — but the knowledge is scattered across OpenAI blogs, Anthropic engineering posts, SDK docs, cookbooks, and research papers.
 
-This repository consolidates **233 curated resources** into one structured learning roadmap.
+This repository consolidates **234 curated resources** into one structured learning roadmap.
 
 **The goal: Become a world-class Agentic Engineer.**
 
@@ -347,6 +347,7 @@ Build a mini coding harness: plan file, shell tool, apply patch, test gate, even
 | [Getting the most out of Opus 5.5 in Claude and Claude Code](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/) | Addy Osmani / claude.dev |
 | [Maintaining software with the GPT-6 family](https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family) | OpenAI |
 | [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/) | Anthropic / claude.dev |
+| [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) | Anthropic / claude.dev |
 | [Introducing the Codex app](https://openai.com/index/introducing-the-codex-app/) | OpenAI |
 | [Introducing workspace agents in ChatGPT](https://openai.com/index/introducing-workspace-agents-in-chatgpt/) | OpenAI |
 | [Projects redesigned: from folder to conversation](https://claude.com/blog/projects-redesigned) · [Usage docs](https://code.claude.com/docs/en/claude-projects) | Anthropic |
@@ -549,6 +550,8 @@ Start with one contract-review task where counsel can judge both the proposed ed
 
 **Evaluate with counsel.** On held-out agreements, count missed deviations and unnecessary edits separately. Check whether the quoted text supports each finding, then record how often reviewers accept a suggestion as written and how long review takes per agreement. Read Harvey Tenet alongside this exercise. Harvey reports gains of 9 percentage points on LAB and 2 on LAB Contracts in the share of tasks meeting every criterion, illustrating why it helps to report results by workflow. [Harvey Tenet Research Preview](https://www.harvey.ai/blog/post-training-update-harvey-tenet)
 
+**Replay a citation error.** Give the agent a fictional agreement with a 10-day incident notice clause and a 30-day renewal notice clause. The buyer playbook requires 30 days for incident notice. A passing review quotes the incident clause, flags its deadline, and leaves the renewal clause alone. If the agent cites the renewal clause to approve both, inspect the trace to see which clauses it retrieved and which it relied on. After the fix, rerun the case and measure missed deviations and unnecessary edits on held-out contracts. [OpenAI agent improvement loop](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop)
+
 **Decide whether to train.** Inspect recurring misses. If the trace shows the agent retrieved the wrong playbook entry, test a retrieval fix first. If it repeatedly misapplies the correct entry, compare a post-trained candidate against the existing workflow on the same held-out agreements, with the same tools, scoring criteria, and cost accounting. [Phase 7 training guide](#training-knowledge-work-agents-with-skyrl-p1)
 
 ---
@@ -637,6 +640,7 @@ Start with one contract-review task where counsel can judge both the proposed ed
 | P1 | [Getting the most out of Opus 5.5 in Claude and Claude Code](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/) | Addy Osmani / claude.dev | Coding agents; Long-running tasks; Prompting; Verification | Model-specific operating guide for completion criteria, stop conditions, persistent task lists, delegated-work evidence, and reporting unconfirmed results; complements the general prompting reference. | 2026-09-22 |
 | P1 | [Maintaining software with the GPT-6 family](https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family) | OpenAI | Coding agents; Maintenance; CI; Verification | Evidence-driven dead-code and stale-experiment cleanup, flaky-test fixes, and CI optimization; start with small PRs and expand using review feedback and measured results. | 2026-10-14 |
 | P1 | [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/) | Anthropic / claude.dev | Code review; Evals; Risk; Release workflow | Team case study of layered review, risk-based human approvals, incident-derived evals, false-positive measurement, and limits that make agent review converge. | 2026-10-15 |
+| P1 | [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) | Anthropic / claude.dev | Coding agents, verification, testing | Run the user workflow end to end, test invariants with generated inputs, and compare migrations against the old system. Use review rules from the base branch and measure false alarms on clean changes. | 2026-11-16 |
 | P1 | [OpenShell](https://github.com/NVIDIA/OpenShell) | NVIDIA | Agent runtime; Sandboxing; Permissions; Credentials | Reference implementation for isolated agent execution, filesystem/process/network policy enforcement, credential injection for approved endpoints, and policy-change verification and review. | Current repo |
 | P1 | [Harness² — Recursive Agent Harnessing for an Open World](https://github.com/google-research/harness2) | Google Research | Harness; Recursive improvement; Evals | Research framework that improves a fixed-model agent harness through Propose-Probe-Compose iterations, preserving adopted harnesses and evidence-backed lessons across tasks. | 2026-10 |
 | P1 | [Understanding LLM outputs — Writing, diagrams, web pages, and explainer videos](https://x.com/karpathy/status/2105819303471976479) | Andrej Karpathy | Agent UX; Output formats; Human oversight | Practical suggestions for clearer writing and custom diagrams, interactive HTML, and explainer videos to help people understand and review model outputs. | 2026-10-02 |
