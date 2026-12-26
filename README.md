@@ -3,7 +3,7 @@
 > The definitive OpenAI, Anthropic, Google, MCP, Harness, Evals, and Production Agent Systems learning roadmap.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--06-blue.svg)](#)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--25-blue.svg)](#)
 
 If this repository helps you, consider giving it a ⭐
 
@@ -13,7 +13,7 @@ If this repository helps you, consider giving it a ⭐
 
 The AI industry has entered the **Agentic Era**. Building production-grade AI systems now requires mastering agents, tool use, MCP, memory, long-running workflows, coding agents, agent harnesses, evals, and safety — but the knowledge is scattered across OpenAI blogs, Anthropic engineering posts, SDK docs, cookbooks, and research papers.
 
-This repository consolidates **234 curated resources** into one structured learning roadmap.
+This repository consolidates **241 curated resources** into one structured learning roadmap.
 
 **The goal: Become a world-class Agentic Engineer.**
 
@@ -241,7 +241,7 @@ Build a read-only repo/docs MCP server, then create an eval to verify the agent 
 |-------|--------|
 | [Claude's new constitution — Introduction](https://www.anthropic.com/news/claude-new-constitution) + [Full Constitution](https://www.anthropic.com/constitution) | Anthropic |
 | [Custom instructions with AGENTS.md - Codex](https://developers.openai.com/codex/guides/agents-md) | OpenAI |
-| [Best practices for Claude Code](https://www.anthropic.com/engineering/claude-code-best-practices) | Anthropic |
+| [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) | Anthropic |
 | [Agent Skills - Codex](https://developers.openai.com/codex/skills) | OpenAI |
 | [Skills in OpenAI API](https://developers.openai.com/cookbook/examples/skills_in_api) | OpenAI |
 | [Hugging Face Agent Skills](https://huggingface.co/docs/hub/en/agents-skills) | Hugging Face |
@@ -280,6 +280,9 @@ Implement the same task as a Skill/Plugin, then measure accuracy and token cost 
 | 8 | [Building agents: When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop) | Anthropic |
 | 9 | [Orchestrate subagents at scale with dynamic workflows](https://code.claude.com/docs/en/workflows) | Anthropic |
 | 10 | [Deep Agents](https://github.com/langchain-ai/deepagents) | LangChain |
+| 11 | [Don't Train the Model, Evolve the Harness](https://huggingface.co/spaces/joelniklaus/harness-optimization) · [Code](https://github.com/JoelNiklaus/harness-optimization) | Joel Niklaus / Hugging Face |
+
+**Harness optimization.** Start with the hypothesis that a low score can reflect how the agent receives context or delivers its work. Study how Meta-Harness uses earlier code, scores, and execution traces to propose changes. In the LAB case study, identify the change that helped the grader find completed files. Which errors still required better analysis? [The Mismanaged Geniuses Hypothesis](https://alexzhang13.github.io/blog/2026/mgh/) · [Meta-Harness: End-to-End Optimization of Model Harnesses](https://arxiv.org/abs/2603.28052) · [Project page](https://yoonholee.com/meta-harness/)
 
 **Architecture decision:** Read *When to fold subagents into your main agent loop* before the orchestration guide. Consider merging specialists that share data or depend heavily on each other's outputs, moving domain procedures into skills and actions into tools. Keep subagents where independent context, parallel work, verification, or permission boundaries provide measurable value. Change one subagent at a time and compare end-to-end task completion, cost, latency, and individual regressions across repeated runs. Treat the article's enterprise observations as migration guidance, not evidence that a single agent universally outperforms multiple agents.
 
@@ -334,7 +337,7 @@ Build a mini coding harness: plan file, shell tool, apply patch, test gate, even
 |---|-------|--------|
 | 1 | [AGENTS.md](https://agents.md/) | Agentic AI Foundation |
 | 2 | [Introducing Codex](https://openai.com/index/introducing-codex/) | OpenAI |
-| 3 | [Best practices for Claude Code](https://www.anthropic.com/engineering/claude-code-best-practices) | Anthropic |
+| 3 | [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) | Anthropic / claude.dev |
 | 4 | [How Claude Code works in large codebases](https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start) | Anthropic |
 | 5 | [Enabling Claude Code to work more autonomously](https://www.anthropic.com/news/enabling-claude-code-to-work-more-autonomously) | Anthropic |
 | 6 | [Spec-Driven Development with Coding Agents — Full Course](https://www.youtube.com/watch?v=hy8UstR2NEg) · [Course page](https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents) | DeepLearning.AI / JetBrains |
@@ -400,6 +403,8 @@ Run both OpenAI/Codex and Claude Code style workflows on the same repo: issue �
 
 **Evaluation foundations:** Start with the two provider guides to define measurable success criteria, build representative datasets, choose grading methods, and calibrate automated scores against human judgments. Then read *Demystifying evals for AI agents* for multi-turn execution, tool use, and state changes. Use these foundations before the implementation case studies.
 
+**Evaluate a harness change.** Keep the model fixed and use development tasks to select a candidate. Compare it with the baseline on untouched cases. Report the fraction of rubric criteria met, the fraction of tasks passing every criterion, and cost per task. [Legal harness exercise](#harness-optimization-before-post-training)
+
 **Security reading note:** Focus on §3 for isolation patterns and §4.3/§4.10 for email/calendar and software-engineering agents. Guarantees depend on the threat model and enforced system constraints: fixing a plan can protect control flow while still allowing untrusted data to corrupt output content.
 
 **Multiagent reading note:** Distinguish independent parallel search from work that depends on shared resources and other agents' outputs. The experiments expose correlated actions, failures to share or assess evidence, and escalation under conflicting goals; stronger individual capability does not guarantee effective coordination. Compare final task quality as well as coordination metrics. The vulnerability-search experiments used different token budgets and search scopes, so higher discovery totals alone do not establish greater efficiency. Treat these findings as evidence from specific experimental settings.
@@ -415,7 +420,9 @@ Run both OpenAI/Codex and Claude Code style workflows on the same repo: issue �
 | [Challenges in evaluating AI systems](https://www.anthropic.com/research/evaluating-ai-systems) (P2) | Anthropic |
 | [How we build evals for Deep Agents](https://www.langchain.com/blog/how-we-build-evals-for-deep-agents) | LangChain |
 | [Scaling AI in Legal: Building Uber’s Redlining Agent](https://www.uber.com/us/en/blog/building-ubers-redlining-agent/) | Uber |
+| [Accurate scientific data curation and citation verification with Google Antigravity](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) | Google DeepMind |
 | [What FDE means at OpenAI](https://openai.com/index/forward-deployed-engineering-means/) | OpenAI |
+| [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) | Anthropic |
 | [Deep Research Bench](https://futuresearch.ai/deep-research-bench/) | FutureSearch |
 | [How to Evaluate Tool-Calling Agents](https://arize.com/blog/how-to-evaluate-tool-calling-agents/) | Arize |
 | [AI agent evaluation: How to test, debug, and improve agents in production](https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/) | Arize |
@@ -542,17 +549,65 @@ Use these tracks after the core roadmap when you want to practice agentic engine
 | Legal AI agents | [Contract review and redlining](#legal-ai-agents) | Trace each proposed edit to a clause and a playbook rule, then measure what counsel accepts or revises. |
 | Production and SRE agents | [ML and LLM system design](https://www.evidentlyai.com/ml-system-design), [Introduction to Site Reliability Engineering](https://sre.google/sre-book/introduction/), [Observability Basics You Should Know](https://last9.io/blog/traces-spans-observability-basics/) | Extends agents beyond coding into incidents, observability, root-cause analysis, on-call, and production operations. |
 
+---
+
 ### Legal AI Agents
 
-Start with one contract-review task where counsel can judge both the proposed edit and its justification. Uber’s redlining workflow is a useful first read for seeing how lawyers review changes in Word and how their corrections inform later suggestions. [Uber’s Redlining Agent](https://www.uber.com/us/en/blog/building-ubers-redlining-agent/)
+> Build a contract review agent that links each proposed edit to the agreement and the buyer’s playbook. Measure missed risks, unnecessary edits, and review time with counsel.
 
-**Build a clause review.** Suppose a sample agreement says “Customer must notify Supplier within 10 days” and your fictional buyer playbook specifies 30 days for this notice. Have the agent quote the clause, point to the playbook entry, and propose changing “10 days” to “30 days.” Give the reviewer the original and proposed wording side by side and record their decision and rationale. Include an agreement that already allows 30 days to test whether the agent leaves a compliant clause alone.
+#### Read First
 
-**Evaluate with counsel.** On held-out agreements, count missed deviations and unnecessary edits separately. Check whether the quoted text supports each finding, then record how often reviewers accept a suggestion as written and how long review takes per agreement. Read Harvey Tenet alongside this exercise. Harvey reports gains of 9 percentage points on LAB and 2 on LAB Contracts in the share of tasks meeting every criterion, illustrating why it helps to report results by workflow. [Harvey Tenet Research Preview](https://www.harvey.ai/blog/post-training-update-harvey-tenet)
+| # | Title | Vendor |
+|---|-------|--------|
+| 1 | [Scaling AI in Legal: Building Uber’s Redlining Agent](https://www.uber.com/us/en/blog/building-ubers-redlining-agent/) | Uber |
+| 2 | [Introducing Harvey’s Legal Agent Benchmark](https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark) | Harvey |
+| 3 | [Don't Train the Model, Evolve the Harness](https://huggingface.co/spaces/joelniklaus/harness-optimization) · [LAB experiment](https://github.com/JoelNiklaus/harness-optimization/tree/main/legal_agent_bench) | Joel Niklaus / Hugging Face |
 
-**Replay a citation error.** Give the agent a fictional agreement with a 10-day incident notice clause and a 30-day renewal notice clause. The buyer playbook requires 30 days for incident notice. A passing review quotes the incident clause, flags its deadline, and leaves the renewal clause alone. If the agent cites the renewal clause to approve both, inspect the trace to see which clauses it retrieved and which it relied on. After the fix, rerun the case and measure missed deviations and unnecessary edits on held-out contracts. [OpenAI agent improvement loop](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop)
+#### Then Read
 
-**Decide whether to train.** Inspect recurring misses. If the trace shows the agent retrieved the wrong playbook entry, test a retrieval fix first. If it repeatedly misapplies the correct entry, compare a post-trained candidate against the existing workflow on the same held-out agreements, with the same tools, scoring criteria, and cost accounting. [Phase 7 training guide](#training-knowledge-work-agents-with-skyrl-p1)
+| Title | Vendor |
+|-------|--------|
+| [Accurate scientific data curation and citation verification with Google Antigravity](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) | Google DeepMind |
+| [Build an Agent Improvement Loop with Traces, Evals, and Codex](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop) | OpenAI |
+| [Harvey LAB-AA v1.1](https://artificialanalysis.ai/evaluations/harvey-lab-aa) | Artificial Analysis |
+| [Harvey Tenet Research Preview](https://www.harvey.ai/blog/post-training-update-harvey-tenet) | Harvey |
+| [How Anthropic’s engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) | Anthropic |
+
+#### Build Exercise
+
+Produce a **redlined agreement** and a **risk memo** for a fictional buyer. Its playbook requires 30 days for incident notice. The agreement gives the buyer 10 days in §4 and sets a separate 30-day renewal notice period in §9.
+
+1. **Draft the redline.** Show the original and proposed wording side by side. Change §4 to 30 days, cite the playbook rule in the memo, and leave §9 intact.
+2. **Test a compliant agreement.** Repeat with a version that already allows 30 days in §4. Check that the agent leaves both clauses alone.
+3. **Review with counsel.** Record each decision and its rationale. On held-out agreements, track missed deviations, unnecessary edits, the share of edits accepted as written, and review time per agreement.
+
+##### Citation Verification & Evidence Grounding
+
+Test the claim “The agreement allows 30 days for incident notice” against the original agreement. Check the version and section number first, then display the quoted passage beside the claim for review.
+
+| Evidence supplied | Expected finding | Agent action |
+|-------------------|------------------|--------------|
+| §9 quotes a 30-day deadline | Wrong notice type | Retrieve §4 and reassess the claim. |
+| §4 quotes a 10-day deadline | Claim contradicted | Flag the deviation and propose editing §4 only. |
+| §4 appears only in the index | Inconclusive | Request the missing page. |
+
+Inspect the trace for the passages the agent retrieved and cited. After a fix, replay all three cases and score citation accuracy and claim support separately.
+
+##### Harness Optimization Before Post-Training
+
+Keep the model fixed. Run the same cases with and without a final check for both files, their names, locations, and completeness. Compare what the agent wrote with what the grader read. Score the edits and citations independently of file delivery.
+
+| Study | Evaluation setup | What to look for |
+|-------|------------------|------------------|
+| Niklaus | Fixed DeepSeek-V4-Pro, 100 held-out LAB tasks | The share of criteria met rose from 63.4% to 80.1%. Whole-task success rose from 0% to 5%. |
+| Artificial Analysis | LAB-AA v1.1, 120 private tasks | Each task must pass every criterion and a hallucination check. Different tasks and grading rules prevent a direct comparison with Niklaus’s scores. |
+| Harvey Tenet | Post-training gains over base Kimi K3 | All-pass rates rose by 9 percentage points on LAB and 2 on LAB Contracts. Report results by workflow. |
+
+**Decide whether to train.** If the trace shows the wrong playbook entry, test a retrieval fix first. If the agent repeatedly misapplies the correct rule, compare a post-trained candidate on the same held-out agreements with identical tools, scoring, and cost accounting. [Phase 7 training guide](#training-knowledge-work-agents-with-skyrl-p1)
+
+##### Shadow Review
+
+Agree with counsel on acceptable miss rates by risk category before the pilot. Have lawyers and the agent review the same incoming contracts independently. Lawyers control every redline and resolve disagreements. Use the results by contract type to choose where to introduce assisted review.
 
 ---
 
@@ -586,6 +641,7 @@ Start with one contract-review task where counsel can judge both the proposed ed
 | P0 | [Building a Deep Research MCP Server](https://developers.openai.com/cookbook/examples/deep_research_api/how_to_build_a_deep_research_mcp_server/readme) | OpenAI | MCP; Deep research | Minimal implementation of a search/fetch MCP server for Deep Research. | 2025-06-25 |
 | P0 | [Model Context Protocol - Codex](https://developers.openai.com/codex/mcp) | OpenAI | MCP; Codex | How Codex CLI/IDE connects to MCP servers, adding Figma, browser, docs, and internal tool context to agents. | Current docs |
 | P0 | [Introducing Codex](https://openai.com/index/introducing-codex/) | OpenAI | Agents; Coding; Sandbox | Cloud-based software engineering agent: parallel tasks, repo sandbox, running tests/linters/type checkers, producing auditable evidence. | 2025-05-16 |
+| P0 | [Don't Train the Model, Evolve the Harness](https://huggingface.co/spaces/joelniklaus/harness-optimization) · [Code](https://github.com/JoelNiklaus/harness-optimization) | Joel Niklaus / Hugging Face | Harness optimization, legal agents | Trace how a fixed model gains credit for completed work when the harness checks where files land. Compare criterion-level and whole-task results. | 2026-07-01 |
 | P0 | [Agent Harness Engineering: A Survey](https://picrew.github.io/LLM-Harness/) | Academic | Harness; Taxonomy; Agent architecture | Survey that frames harness engineering as its own system layer and introduces the ETCLOVG taxonomy: Execution, Tooling, Context, Lifecycle, Observability, Verification, and Governance. | 2026 |
 | P0 | [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/) | OpenAI | Harness; Agent loop; Codex | How Codex CLI chains prompt, tool schema, MCP tools, Responses API, and context management into an agent loop. | 2026-01-23 |
 | P0 | [Unlocking the Codex harness: how we built the App Server](https://openai.com/index/unlocking-the-codex-harness/) | OpenAI | Harness; Codex App Server; JSON-RPC | Core harness article: Codex core, App Server, JSON-RPC, streaming progress, approval, diff, and thread management. | 2026-02-04 |
@@ -604,7 +660,7 @@ Start with one contract-review task where counsel can judge both the proposed ed
 | P0 | [Running Codex safely at OpenAI](https://openai.com/index/running-codex-safely/) | OpenAI | Safety; Sandbox; Codex | How OpenAI runs Codex internally: sandbox, approvals, network policy, agent-native telemetry. | 2026-05-20 |
 | P0 | [Building Governed AI Agents - A Practical Guide to Agentic Scaffolding](https://developers.openai.com/cookbook/topic/agents) | OpenAI | Governance; Guardrails; Agents | Governed agent scaffolding: permissions, guardrails, auditing, and organizational policies. | 2026-02-23 |
 | P0 | [Macro Evals for Agentic Systems](https://developers.openai.com/cookbook/examples/partners/macro_evals_for_agentic_systems/macro_evals_for_agentic_systems) | OpenAI | Evals; Agentic systems | Evaluate agents at the end-to-end/macro level, not just individual step outputs. | 2026-05-19 |
-| P0 | [Best practices for Claude Code](https://www.anthropic.com/engineering/claude-code-best-practices) | Anthropic | Coding agents; Claude Code | Claude Code methodology: verification loop, explore-plan-code, CLAUDE.md, permissions, MCP, subagents, context management. | 2025-04-18 |
+| P0 | [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) | Anthropic / claude.dev | Coding agents, permissions, verification | Decide which instructions to keep, which actions to restrict, and which checks to automate before delegating longer tasks. | 2026-12-16 |
 | P0 | [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) | Anthropic | Claude Code; Coding agents; Workflow | Official Claude Code docs for planning, CLAUDE.md, verification, tool use, and team workflows. | Current docs |
 | P0 | [How Claude Code works in large codebases](https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start) | Anthropic | Claude Code; Large codebases; Enterprise | Patterns for large-codebase Claude Code adoption: layered CLAUDE.md, hooks, skills, plugins, MCP, LSP, subagents, and rollout ownership. | 2026-05-14 |
 | P0 | [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) | Anthropic | Agents; Multi-agent; Research | Claude Research multi-agent architecture: planner + parallel research agents + synthesis; production multi-agent experience. | 2025-06-13 |
@@ -634,7 +690,12 @@ Start with one contract-review task where counsel can judge both the proposed ed
 | P0 | [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/pdf/2506.08837) | Academic | Agent security; Prompt injection; Isolation; Control flow | Six design patterns and ten case studies for separating untrusted data from agent control; security guarantees depend on enforced constraints and threat assumptions. | 2025-06-27 (v3) |
 | P1 | [Introducing Bloom: an open source tool for automated behavioral evaluations](https://www.anthropic.com/research/bloom) | Anthropic | Behavioral evals; Safety; Synthetic scenarios | Generate targeted scenarios and simulated interactions for a specified behavior, then grade transcripts; validate scenarios and judges before interpreting results. | 2025-12-19 |
 | P1 | [The AI-native SDLC playbook](https://claude.com/blog/the-ai-native-sdlc-playbook) | Anthropic | Coding agents; SDLC; Governance; Production | Connects planning, design, build, test, deployment, and maintenance through versioned artifacts, human review gates, automated checks, and production feedback. | 2026-08-21 |
+| P1 | [Accurate scientific data curation and citation verification with Google Antigravity](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) | Google DeepMind | Citation verification, evidence extraction, evals | Check reference metadata, then compare each claim with the cited passage. Show reviewers the original text and flag inconclusive cases. | 2026-12-01 |
+| P1 | [Meta-Harness: End-to-End Optimization of Model Harnesses](https://arxiv.org/abs/2603.28052) · [Project page](https://yoonholee.com/meta-harness/) | Lee et al. | Harness search, traces | Use previous implementations, scores, and execution traces to guide a coding agent’s search for better harnesses. | 2026-03-30 |
+| P1 | [Introducing Harvey’s Legal Agent Benchmark](https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark) | Harvey | Legal agents, evals | Grade legal work against expert criteria tied to specific deliverables, including facts, citations, and formatting. | 2026-05-06 |
+| P1 | [Harvey LAB-AA v1.1](https://artificialanalysis.ai/evaluations/harvey-lab-aa) | Artificial Analysis | Legal benchmarks, hallucinations | Inspect the private task set, judging process, and hallucination checks behind the leaderboard. | Live leaderboard |
 | P1 | [What FDE means at OpenAI](https://openai.com/index/forward-deployed-engineering-means/) | OpenAI | Enterprise delivery; Domain expertise; Evals; Production | Outcome-driven delivery: build evals with domain experts, turn validated workflows into reusable components, and distinguish product gaps from model capability gaps. Customer outcomes are vendor-reported. | 2026-10-22 |
+| P1 | [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) | Anthropic | Enterprise delivery, evals, rollout | Agree on acceptance criteria during design, run the agent alongside the existing team, and use the results to decide which cases to roll out first. | 2026-12-07 |
 | P1 | [How to be more ambitious: A tutorial for humans with models](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) | Felix Rieseberg | Task design; Product judgment; Agent workflows; Validation | Practitioner framework for speed, altitude, depth, and range: rethink outcomes, use professional methods and raw evidence, and validate results externally. | 2026-10-13 |
 | P1 | [How AI agents shape experts’ judgment calls](https://www.anthropic.com/research/agents-judgment-calls) | Anthropic | Human oversight; Judgment; Agent UX; Evals | Randomized agent preferences influenced experts' analytical choices; human sign-off alone does not establish independent judgment. Results concern deliberately strengthened preferences in one task with one model. | 2026-10-27 |
 | P1 | [Getting the most out of Opus 5.5 in Claude and Claude Code](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/) | Addy Osmani / claude.dev | Coding agents; Long-running tasks; Prompting; Verification | Model-specific operating guide for completion criteria, stop conditions, persistent task lists, delegated-work evidence, and reporting unconfirmed results; complements the general prompting reference. | 2026-09-22 |
@@ -793,6 +854,7 @@ Start with one contract-review task where counsel can judge both the proposed ed
 | P2 | [Codex is becoming a productivity tool for everyone](https://openai.com/index/codex-for-knowledge-work/) | OpenAI | Agents; Knowledge work | Usage data shows how non-developers use Codex for reports, spreadsheets, research, automation, and lightweight tools. | 2026-06-02 |
 | P2 | [OpenAI Docs MCP](https://developers.openai.com/learn/docs-mcp) | OpenAI | MCP; Docs; Context | Official OpenAI docs MCP server; connect docs directly to local agents/IDEs. | Current docs |
 | P2 | [Codex SDK](https://developers.openai.com/codex/sdk) | OpenAI | Codex SDK; Automation | Programmatically control Codex in CI/CD or internal tools; embed coding agents into existing workflows. | Current docs |
+| P2 | [The Mismanaged Geniuses Hypothesis](https://alexzhang13.github.io/blog/2026/mgh/) | Alex L. Zhang et al. | Model capability, harness design | Investigate whether the surrounding software limits a model’s measured performance. | 2026-04-09 |
 | P2 | [Harvey Tenet Research Preview](https://www.harvey.ai/blog/post-training-update-harvey-tenet) | Harvey | Legal agents, post-training, evals | Compare task completion and inference cost on legal workflows, accounting for differences in harnesses and graders. | 2026-08-20 |
 | P2 | [When AI builds itself](https://www.anthropic.com/institute/recursive-self-improvement) | Anthropic | Agents; Recursive self-improvement; Safety | Evidence of AI-assisted AI development, remaining research-judgment gaps, and scenarios for recursive self-improvement and verifiable coordination. | Updated 2026-09-18 |
 | P2 | [Teaching AI to build scientific models](https://www.anthropic.com/research/teaching-ai-to-build-scientific-models) | Jakob Macke, Daniel Gedon & Stefan Wahl / Anthropic | Scientific modeling; Agent search; Uncertainty; Evaluation | Build, constrain, and interpret multiple plausible models; use disagreement to guide experiments. Evidence on discovery beyond known models remains limited. | 2026-11-06 |
